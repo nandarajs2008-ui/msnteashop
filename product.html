@@ -1,0 +1,822 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MSN Tea Shop | Premium Menu</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --dark: #171713;
+    --gold: #c6a15b;
+    --cream: #faf7ef;
+    --white: #ffffff;
+    --text: #33332e;
+    --muted: #77766e;
+    --border: #e9e3d6;
+}
+
+body {
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+    background: var(--dark);
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(0,0,0,.15);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--gold);
+}
+
+.logo span {
+    color: white;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    margin-left: 25px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 340px;
+    background:
+    linear-gradient(rgba(15,15,12,.75), rgba(15,15,12,.80)),
+    url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1800&q=85');
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 50px 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    margin-bottom: 12px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    font-size: 16px;
+    color: #e7e4dc;
+    margin-bottom: 8px;
+}
+
+.hero-line {
+    width: 65px;
+    height: 3px;
+    background: var(--gold);
+    margin: 18px auto;
+}
+
+/* SECTION */
+
+.container {
+    padding: 65px 8%;
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: 36px;
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 40px;
+}
+
+/* PRODUCT GRID */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 28px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 20px rgba(0,0,0,.05);
+    transition: .3s;
+    text-align: center;
+    padding-bottom: 22px;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.10);
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.card h3 {
+    font-size: 19px;
+    color: var(--dark);
+    margin: 17px 10px 5px;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: bold;
+    color: #a27b34;
+    margin: 8px 0 15px;
+}
+
+.qty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 17px;
+}
+
+.qty button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: var(--dark);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.qty button:hover {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.qty span {
+    font-size: 17px;
+    font-weight: bold;
+    min-width: 20px;
+}
+
+/* CART SECTION */
+
+.cart-section {
+    padding: 65px 8%;
+    background: #eee9dd;
+}
+
+.cart-box {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.06);
+}
+
+.cart-box h2 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    color: var(--dark);
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 5px;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+}
+
+.cart-item strong {
+    color: #a27b34;
+}
+
+.total {
+    text-align: right;
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--dark);
+    margin: 25px 0;
+}
+
+.total span {
+    color: #a27b34;
+}
+
+.customer-title {
+    color: var(--dark);
+    margin: 25px 0 15px;
+}
+
+.customer-input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.customer-input:focus {
+    border-color: var(--gold);
+}
+
+/* ORDER BUTTON */
+
+.order-btn {
+    width: 100%;
+    padding: 15px;
+    background: #168d50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: .3s;
+}
+
+.order-btn:hover {
+    background: #106b3c;
+    transform: translateY(-2px);
+}
+
+/* BACK BUTTON */
+
+.back-btn {
+    display: table;
+    margin: 35px auto 0;
+    text-decoration: none;
+    color: var(--dark);
+    border: 1px solid var(--gold);
+    padding: 11px 25px;
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.back-btn:hover {
+    background: var(--gold);
+    color: white;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: #ccc;
+    text-align: center;
+    padding: 35px 15px;
+    font-size: 14px;
+}
+
+footer h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:768px) {
+
+    header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 18px 5%;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 300px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .container {
+        padding: 45px 5%;
+    }
+
+    .title {
+        font-size: 29px;
+    }
+
+    .products {
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        gap: 15px;
+    }
+
+    .card img {
+        height: 145px;
+    }
+
+    .card h3 {
+        font-size: 16px;
+    }
+
+    .cart-section {
+        padding: 45px 5%;
+    }
+
+    .cart-box {
+        padding: 22px 16px;
+    }
+
+    .cart-box h2 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        MSN <span>Tea Shop</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#products">Products</a>
+        <a href="#cart">My Cart</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>Our <span>Products</span></h1>
+
+    <div class="hero-line"></div>
+
+    <p>Fresh Taste • Quality Products • Happy Customers</p>
+
+    <p>Order Your Favourite Tea & Snacks Today!</p>
+
+</section>
+
+
+<!-- PRODUCTS -->
+
+<section class="container" id="products">
+
+    <h2 class="title">Our Menu</h2>
+
+    <p class="subtitle">
+        Discover our delicious tea, coffee and snacks.
+        Select your favourites and order easily!
+    </p>
+
+    <div class="products" id="productList"></div>
+
+</section>
+
+
+<!-- SHOPPING CART -->
+
+<section class="cart-section" id="cart">
+
+    <div class="cart-box">
+
+        <h2>🛒 Your Shopping Cart</h2>
+
+        <div id="cartItems">
+            <p style="text-align:center;color:#777">
+                Your cart is empty. Please select products.
+            </p>
+        </div>
+
+        <div class="total">
+            Total: ₹<span id="total">0</span>
+        </div>
+
+        <h3 class="customer-title">Customer Details</h3>
+
+        <input
+            type="text"
+            id="customerName"
+            class="customer-input"
+            placeholder="Enter Your Name"
+            required>
+
+        <input
+            type="text"
+            id="customerAddress"
+            class="customer-input"
+            placeholder="Enter Your Address"
+            required>
+
+        <input
+            type="text"
+            id="customerNote"
+            class="customer-input"
+            placeholder="Additional Instructions (Optional)">
+
+        <button class="order-btn" onclick="orderWhatsApp()">
+            🟢 Order Through WhatsApp
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- BACK TO HOME -->
+
+<a href="index.html" class="back-btn">
+    ← Back to Home
+</a>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>MSN Tea Shop</h3>
+
+    <p>Rayavaram Road, Near IOB ATM, Arimalam, Pudukkottai</p>
+
+    <p>Phone: 9962179089</p>
+
+    <p>Owner: P. Sivalingam</p>
+
+    <br>
+
+    <p>© 2026 MSN Tea Shop. All Rights Reserved.</p>
+
+</footer>
+
+
+<script>
+
+// PRODUCT DETAILS
+// Update prices according to your shop menu.
+
+const products = [
+
+    {
+        name: "Tea",
+        price: 10,
+        image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=500"
+    },
+
+    {
+        name: "Ginger Tea",
+        price: 12,
+        image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=500"
+    },
+
+    {
+        name: "Black Tea",
+        price: 12,
+        image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500"
+    },
+
+    {
+        name: "Black Coffee",
+        price: 12,
+        image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=500"
+    },
+
+    {
+        name: "Coffee",
+        price: 15,
+        image: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500"
+    },
+
+    {
+        name: "Milk",
+        price: 12,
+        image: "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=500"
+    },
+
+    {
+        name: "Boost Tea / Milk",
+        price: 20,
+        image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=500"
+    },
+
+    {
+        name: "Horlicks Tea / Milk",
+        price: 17,
+        image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=500"
+    },
+
+    {
+        name: "Salt Biscuit",
+        price: 5,
+        image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500"
+    },
+
+    {
+        name: "Sugar Biscuit",
+        price: 5,
+        image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500"
+    },
+
+    {
+        name: "Bun",
+        price: 5,
+        image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500"
+    }
+
+];
+
+
+// SHOPPING CART
+
+let cart = {};
+
+const productList = document.getElementById("productList");
+
+
+// DISPLAY PRODUCTS
+
+products.forEach((product, index) => {
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const img = document.createElement("img");
+    img.src = product.image;
+    img.alt = product.name;
+    img.loading = "lazy";
+
+    const name = document.createElement("h3");
+    name.textContent = product.name;
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = "₹" + product.price;
+
+    const controls = document.createElement("div");
+    controls.className = "qty";
+
+    const minus = document.createElement("button");
+    minus.textContent = "-";
+    minus.setAttribute("aria-label", "Remove one " + product.name);
+    minus.onclick = () => changeQty(index, -1);
+
+    const count = document.createElement("span");
+    count.id = "qty" + index;
+    count.textContent = "0";
+
+    const plus = document.createElement("button");
+    plus.textContent = "+";
+    plus.setAttribute("aria-label", "Add one " + product.name);
+    plus.onclick = () => changeQty(index, 1);
+
+    controls.append(minus, count, plus);
+
+    card.append(img, name, price, controls);
+
+    productList.appendChild(card);
+
+});
+
+
+// CHANGE QUANTITY
+
+function changeQty(index, amount) {
+
+    if (!cart[index]) {
+        cart[index] = 0;
+    }
+
+    cart[index] += amount;
+
+    if (cart[index] <= 0) {
+        delete cart[index];
+    }
+
+    document.getElementById("qty" + index).textContent =
+        cart[index] || 0;
+
+    updateCart();
+
+}
+
+
+// UPDATE CART
+
+function updateCart() {
+
+    const cartItems = document.getElementById("cartItems");
+
+    cartItems.innerHTML = "";
+
+    let total = 0;
+    let hasItems = false;
+
+    products.forEach((product, index) => {
+
+        const quantity = cart[index] || 0;
+
+        if (quantity > 0) {
+
+            hasItems = true;
+
+            const subtotal = product.price * quantity;
+
+            total += subtotal;
+
+            const item = document.createElement("div");
+            item.className = "cart-item";
+
+            const left = document.createElement("span");
+
+            left.textContent =
+                product.name + " × " + quantity;
+
+            const right = document.createElement("strong");
+
+            right.textContent = "₹" + subtotal;
+
+            item.append(left, right);
+
+            cartItems.appendChild(item);
+
+        }
+
+    });
+
+    if (!hasItems) {
+
+        const empty = document.createElement("p");
+
+        empty.textContent = "Your cart is empty.";
+
+        empty.style.textAlign = "center";
+        empty.style.color = "#777";
+
+        cartItems.appendChild(empty);
+
+    }
+
+    document.getElementById("total").textContent = total;
+
+}
+
+
+// WHATSAPP ORDER
+
+function orderWhatsApp() {
+
+    let name =
+        document.getElementById("customerName").value.trim();
+
+    let address =
+        document.getElementById("customerAddress").value.trim();
+
+    let note =
+        document.getElementById("customerNote").value.trim();
+
+    if (!name || !address) {
+
+        alert("Please enter your name and address.");
+
+        return;
+
+    }
+
+    let total = 0;
+
+    let message = "🛍️ *NEW ORDER - MSN TEA SHOP*\n\n";
+
+    message += "👤 Customer: " + name + "\n";
+
+    message += "📍 Address: " + address + "\n\n";
+
+    message += "*ORDER DETAILS:*\n";
+
+    let hasItems = false;
+
+    products.forEach((product, index) => {
+
+        let quantity = cart[index] || 0;
+
+        if (quantity > 0) {
+
+            hasItems = true;
+
+            let subtotal = quantity * product.price;
+
+            total += subtotal;
+
+            message +=
+                "• " + product.name +
+                " x " + quantity +
+                " = ₹" + subtotal + "\n";
+
+        }
+
+    });
+
+    if (!hasItems) {
+
+        alert("Please select at least one product.");
+
+        return;
+
+    }
+
+    message += "\n*TOTAL AMOUNT: ₹" + total + "*\n";
+
+    if (note) {
+
+        message += "\n📝 Note: " + note + "\n";
+
+    }
+
+    message += "\nThank you! - MSN Tea Shop";
+
+    const whatsappNumber = "919962179089";
+
+    const whatsappURL =
+        "https://wa.me/" + whatsappNumber +
+        "?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+
+}
+
+</script>
+
+</body>
+</html>
