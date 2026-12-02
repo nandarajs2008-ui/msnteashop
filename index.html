@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSN Tea Shop | Fresh Tea, Great Taste</title>
+<meta name="description" content="Welcome to MSN Tea Shop, Rayavaram Road, Arimalam, Pudukkottai. Enjoy fresh tea and delicious refreshments.">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #292929;
+    background: #fff8e9;
+    line-height: 1.6;
+}
+
+header {
+    background: #171717;
+    color: white;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #c69c45;
+}
+
+.logo span {
+    color: white;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #c69c45;
+}
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    background:
+    linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.78)),
+    url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero h1 {
+    font-size: 58px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #d9b45b;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #c69c45;
+    color: #171717;
+    padding: 14px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+    margin: 5px;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.menu-btn {
+    background: transparent;
+    color: #e4c477;
+    border: 2px solid #c69c45;
+}
+
+.menu-btn:hover {
+    background: #c69c45;
+    color: #171717;
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 34px;
+    color: #9a712b;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 40px;
+}
+
+.about {
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+}
+
+.about p {
+    font-size: 17px;
+    color: #555;
+}
+
+.products {
+    background: #f3ead7;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,.10);
+    transition: .3s;
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.product-card h3 {
+    color: #9a712b;
+    margin: 18px 10px 8px;
+}
+
+.product-card p {
+    color: #777;
+    padding: 0 15px 22px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    text-align: center;
+}
+
+.feature {
+    padding: 30px 20px;
+    border-radius: 12px;
+    background: #f3ead7;
+}
+
+.feature .icon {
+    font-size: 42px;
+}
+
+.feature h3 {
+    color: #9a712b;
+    margin: 12px 0;
+}
+
+.contact {
+    background: #171717;
+    color: white;
+}
+
+.contact .section-title {
+    color: #d9b45b;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.contact-card {
+    padding: 28px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(198,156,69,.3);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.contact-card h3 {
+    color: #d9b45b;
+    margin-bottom: 12px;
+}
+
+.contact-card a {
+    color: white;
+    text-decoration: none;
+}
+
+.contact-card a:hover {
+    color: #d9b45b;
+}
+
+.contact-card p {
+    overflow-wrap: anywhere;
+}
+
+.contact-btn {
+    display: inline-block;
+    background: #c69c45;
+    color: #171717;
+    padding: 13px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin-top: 35px;
+    font-weight: bold;
+}
+
+footer {
+    background: #080808;
+    color: #ddd;
+    text-align: center;
+    padding: 22px;
+    font-size: 14px;
+}
+
+footer span {
+    color: #d9b45b;
+}
+
+@media(max-width:768px) {
+    header {
+        justify-content: center;
+        text-align: center;
+        gap: 15px;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px 8px;
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 480px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">MSN <span>Tea Shop</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="product.html">Our Tea</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME BANNER -->
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <h1>Welcome to <span>MSN Tea Shop</span></h1>
+
+        <p>Every Cup Tells a Story. Every Sip Brings Happiness!</p>
+
+        <p>Enjoy the refreshing taste of tea and make every moment special.</p>
+
+        <a href="#contact" class="btn">Visit Our Shop</a>
+
+        <!-- NEW VIEW MENU BUTTON -->
+        <a href="product.html" class="btn menu-btn">View Menu</a>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+
+    <h2 class="section-title">About MSN Tea Shop</h2>
+
+    <p class="section-subtitle">A Perfect Place for Tea Lovers</p>
+
+    <div class="about">
+
+        <p>
+            Welcome to <strong>MSN Tea Shop</strong>, your friendly local
+            tea destination in Rayavaram Road, Arimalam, Pudukkottai.
+            We believe that a good cup of tea brings people together.
+            Our goal is to make every visit enjoyable with refreshing
+            tea and warm hospitality.
+        </p>
+
+        <br>
+
+        <p>
+            Whether you are starting your morning or taking a relaxing
+            break, MSN Tea Shop welcomes you!
+        </p>
+
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section>
+
+    <h2 class="section-title">Why Choose MSN Tea Shop?</h2>
+
+    <p class="section-subtitle">Your Happiness Is Our Priority</p>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="icon">🍵</div>
+            <h3>Great Taste</h3>
+            <p>Enjoy delicious and refreshing tea.</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon">🌿</div>
+            <h3>Quality</h3>
+            <p>We value quality and customer satisfaction.</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon">😊</div>
+            <h3>Friendly Service</h3>
+            <p>A warm welcome for every customer.</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon">❤️</div>
+            <h3>Customer Love</h3>
+            <p>Your happiness makes our day special.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <h2 class="section-title">Contact MSN Tea Shop</h2>
+
+    <p class="section-subtitle" style="color:#ddd">
+        We Are Happy to Welcome You!
+    </p>
+
+    <div class="contact-grid">
+
+        <div class="contact-card">
+            <h3>📍 Our Address</h3>
+            <p>
+                MSN Tea Shop,<br>
+                Rayavaram Road,<br>
+                Near IOB ATM,<br>
+                Arimalam, Pudukkottai,<br>
+                Tamil Nadu, India.
+            </p>
+        </div>
+
+        <div class="contact-card">
+            <h3>📞 Phone Number</h3>
+            <p>
+                <a href="tel:9962179089">9962179089</a>
+            </p>
+        </div>
+
+        <div class="contact-card">
+            <h3>👨‍💼 Shop Owner</h3>
+            <p>P. Sivalingam</p>
+            <p>Owner – MSN Tea Shop</p>
+        </div>
+
+    </div>
+
+    <div style="text-align:center">
+
+        <a class="contact-btn"
+           href="https://wa.me/919962179089"
+           target="_blank">
+           Chat With Us on WhatsApp
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <p>© 2026 <span>MSN Tea Shop</span>. All Rights Reserved.</p>
+
+    <p>Rayavaram Road, Arimalam, Pudukkottai.</p>
+
+    <p>Owner: P. Sivalingam</p>
+
+</footer>
+
+</body>
+</html>
